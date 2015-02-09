@@ -1,4 +1,5 @@
 ## News
+* 2015-01-23: JUnitParams 1.0.4 released
 * Jul 28, 2014: Moved to Github, and the long-awaited version 1.0.3 has been released.
 * Jun 23, 2013: 1.0.2 release, with a fix to handling primitive wrapper classes (like Integer) for parameters passed in the annotation and
  the Usage Tutorial test (line below).
