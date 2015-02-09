@@ -55,17 +55,13 @@ This is ok if you want to have only a few values, but if you want to have more, 
     }
 
     private Object[] adultValues() {
-        return $(
-                     $(13, false),
-                     $(17, false),
-                     $(18, true),
-                     $(22, true)
-                );
+        return new Object[]{
+                     new Object[]{13, false},
+                     new Object[]{17, false},
+                     new Object[]{18, true},
+                     new Object[]{22, true}
+                };
     }
-
-The `$(...)` method is defined in `JUnitParamsRunner` class and is a shortcut for creating an array of `Object`s from method params. I use it for readability. It's definition looks like this:
-
-    public static Object[] $(Object... params) { return params; }
 
 If your test method name is short, like ours here, you can skip the method attribute of the `@Parameters` annotation and name your params providing method just like the test method, but prefixed with parametersFor:
 
@@ -76,12 +72,12 @@ If your test method name is short, like ours here, you can skip the method attri
     }
 
     private Object[] parametersForPersonIsAdult() {
-        return $(
-                     $(13, false),
-                     $(17, false),
-                     $(18, true),
-                     $(22, true)
-                );
+        return new Object[]{
+                     new Object[]{13, false},
+                     new Object[]{17, false},
+                     new Object[]{18, true},
+                     new Object[]{22, true}
+                };
     }
 
 Isn't giving primitives to a test a bit un-object-oriented? Sure - and there's the stupid constructor call in the test method. So let's skip it by passing the whole Person object to the test class:
@@ -93,12 +89,12 @@ Isn't giving primitives to a test a bit un-object-oriented? Sure - and there's t
     }
 
     private Object[] parametersForIsAdult() {
-        return $(
-                     $(new Person(13), false),
-                     $(new Person(17), false),
-                     $(new Person(18), true),
-                     $(new Person(22), true)
-                );
+        return new Object[]{
+                     new Object[]{new Person(13), false},
+                     new Object[]{new Person(17), false},
+                     new Object[]{new Person(18), true},
+                     new Object[]{new Person(22), true}
+                };
     }
 
 Sometimes you may want to externalise the params provider (to test-drive it, or because it's complex and clutters the test class, or because you already have it...). The common use would be when reading the test data/params from a file or a DB. There's obviously a way to do that too:
@@ -113,16 +109,16 @@ And then the `PersonProvider` class must have at least one static method that st
 
     public class PersonProvider {
         public static Object[] provideAdults() {
-            return $(
-                        $(new Person(25), true),
-                        $(new Person(32), true)
-                   );
+            return new Object[]{
+                     new Object[]{new Person(25), true},
+                     new Object[]{new Person(32), true}
+                   };
         }
 
         public static Object[] provideTeens() {
-            return $(
-                        $(new Person(12), false),
-                        $(new Person(17), false)
-                   );
+            return new Object[]{
+                     new Object[]{new Person(12), false},
+                     new Object[]{new Person(17), false}
+                   };
         }
     }
