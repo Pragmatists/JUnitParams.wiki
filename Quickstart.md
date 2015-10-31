@@ -1,6 +1,6 @@
 # Quickstart
 
-If you want to see just one simple test class with all main ways to use JUnitParams see here: https://code.google.com/p/junitparams/source/browse/src/test/java/junitparams/usage/Samples_of_Usage_Test.java
+If you want to see just one simple test class with all main ways to use JUnitParams see here: https://github.com/Pragmatists/JUnitParams/blob/master/src/test/java/junitparams/usage/SamplesOfUsageTest.java
 
 If you have a maven build, add this to your pom.xml:
 
