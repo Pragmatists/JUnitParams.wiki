@@ -7,7 +7,7 @@ If you have a maven build, add this to your pom.xml:
     <dependency>
         <groupId>pl.pragmatists</groupId>
         <artifactId>JUnitParams</artifactId>
-        <version>1.0.5</version>
+        <version>1.1.1</version>
         <scope>test</scope>
     </dependency>
 
