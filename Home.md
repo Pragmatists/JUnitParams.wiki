@@ -1,4 +1,6 @@
 ## News
+* 2017-11-03: JUnitParams 1.1.1 released
+* 2017-04-21: JUnitParams 1.1.0 released
 * 2017-01-23: JUnitParams 1.0.6 released
 * 2016-04-14: JUnitParams 1.0.5 released
 * 2015-01-23: JUnitParams 1.0.4 released
